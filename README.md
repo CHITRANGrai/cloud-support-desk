@@ -1,5 +1,7 @@
 # Cloud Support Desk
 
+Live: https://cloud-support-desk.vercel.app
+
 A simulated AWS account for first-level support practice. The instances, security groups, and DNS records are not a real account. The ticket table is a real SQLite database running in the browser, so the SQL you type is actually executed.
 
 Five cases, each with one cause:
