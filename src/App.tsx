@@ -66,6 +66,7 @@ export function App() {
   const [notes, setNotes] = useState(saved.notes);
   const [passed, setPassed] = useState(saved.passed);
   const [ticketId, setTicketId] = useState(tickets[0].id);
+  const [queueQuery, setQueueQuery] = useState("");
   const [tab, setTab] = useState<"resources" | "sql" | "case">("resources");
   const [selected, setSelected] = useState("i-0web");
   const [sgId, setSgId] = useState("sg-web");
@@ -166,6 +167,7 @@ export function App() {
         <div>
           <h1>Cloud Support Desk</h1>
           <p>Simulated account campus-prod. {resolved.length} of {tickets.length} cases filed. {passed.length} of {challenges.length} SQL checks passed.</p>
+          <div className="meter" aria-hidden="true"><i style={{ width: `${(resolved.length / tickets.length) * 100}%` }} /></div>
         </div>
         <div className="tabs">
           {(["resources", "sql", "case"] as const).map((item) => (
@@ -179,7 +181,8 @@ export function App() {
       <div className="layout">
         <aside className="panel queue">
           <h2>Queue</h2>
-          {tickets.map((item) => (
+          <input className="search" placeholder="Search case or customer" value={queueQuery} onChange={(event) => setQueueQuery(event.target.value)} />
+          {tickets.filter((item) => `${item.title} ${item.id} ${item.customer}`.toLowerCase().includes(queueQuery.toLowerCase())).map((item) => (
             <button
               key={item.id}
               type="button"
